@@ -2,63 +2,10 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { questions, calculateArchetype } from '@/lib/questions';
+import { questions, calculateArchetype, loreChapters } from '@/lib/questions';
 import Link from 'next/link';
 import Image from 'next/image';
 import { quizCompanions, collectionLabels } from '@/lib/quirkies';
-
-const interstitialQuotes = [
-  {
-    quote: "Everything I do is for the 17-year-old version of myself.",
-    author: "Virgil Abloh",
-    title: "Founder of Off-White, Streetwear Visionary",
-  },
-  {
-    quote: "I won't quit skating until I am physically unable.",
-    author: "Tony Hawk",
-    title: "Skateboarding Legend",
-  },
-  {
-    quote: "Art should comfort the disturbed and disturb the comfortable.",
-    author: "Banksy",
-    title: "Anonymous Street Artist",
-  },
-  {
-    quote: "The only way to do great work is to love what you do.",
-    author: "Steve Jobs",
-    title: "Tech Visionary & Culture Shaper",
-  },
-  {
-    quote: "Creativity is intelligence having fun.",
-    author: "Albert Einstein",
-    title: "Theoretical Physicist",
-  },
-  {
-    quote: "We are above all else entirely inclusive and will always celebrate our own and everyone else's quirks.",
-    author: "Quirkies",
-    title: "Quirksville Mission Statement",
-  },
-  {
-    quote: "The best way to predict the future is to create it.",
-    author: "Peter Drucker",
-    title: "Management Thinker",
-  },
-  {
-    quote: "Skateboarding teaches you how to take a fall and get up and keep going.",
-    author: "Stacy Peralta",
-    title: "Skate Legend, Z-Boys Co-founder",
-  },
-  {
-    quote: "NFTs are important because they will be the mechanism by which our cultural heritage is preserved digitally.",
-    author: "Punk6529",
-    title: "NFT Collector & Cultural Historian",
-  },
-  {
-    quote: "Make sure your worst enemy doesn't live between your own two ears.",
-    author: "Laird Hamilton",
-    title: "Big Wave Surfing Pioneer",
-  },
-];
 
 export default function QuizPage() {
   const router = useRouter();
@@ -67,14 +14,13 @@ export default function QuizPage() {
   const [showInsight, setShowInsight] = useState(false);
   const [selectedInsight, setSelectedInsight] = useState('');
   const [started, setStarted] = useState(false);
-  const [showInterstitial, setShowInterstitial] = useState(false);
-  const [interstitialQuote, setInterstitialQuote] = useState(interstitialQuotes[0]);
+  const [showLoreChapter, setShowLoreChapter] = useState(false);
+  const [activeLoreChapter, setActiveLoreChapter] = useState(loreChapters[0]);
   const pendingAnswers = useRef<number[][] | null>(null);
 
-  useEffect(() => {
-    const idx = Math.floor(Math.random() * interstitialQuotes.length);
-    setInterstitialQuote(interstitialQuotes[idx]);
-  }, []);
+  const getLoreChapterForQuestion = (questionIndex: number) => {
+    return loreChapters.find(ch => ch.afterQuestion === questionIndex) ?? null;
+  };
 
   const handleAnswer = (answerIndex: number) => {
     const newAnswers = [...answers];
@@ -82,26 +28,21 @@ export default function QuizPage() {
     setAnswers(newAnswers);
 
     const selectedAnswer = questions[currentQuestion].answers[answerIndex];
+    const loreChapter = getLoreChapterForQuestion(currentQuestion);
 
-    if (currentQuestion === 0) {
+    if (loreChapter) {
       pendingAnswers.current = newAnswers;
       if (selectedAnswer.insight) {
         setSelectedInsight(selectedAnswer.insight);
         setShowInsight(true);
         setTimeout(() => {
           setShowInsight(false);
-          setShowInterstitial(true);
-          setTimeout(() => {
-            setShowInterstitial(false);
-            moveToNext(newAnswers);
-          }, 4500);
+          setActiveLoreChapter(loreChapter);
+          setShowLoreChapter(true);
         }, 3200);
       } else {
-        setShowInterstitial(true);
-        setTimeout(() => {
-          setShowInterstitial(false);
-          moveToNext(newAnswers);
-        }, 4500);
+        setActiveLoreChapter(loreChapter);
+        setShowLoreChapter(true);
       }
       return;
     }
@@ -118,6 +59,14 @@ export default function QuizPage() {
     }
   };
 
+  const dismissLoreChapter = () => {
+    setShowLoreChapter(false);
+    if (pendingAnswers.current) {
+      moveToNext(pendingAnswers.current);
+      pendingAnswers.current = null;
+    }
+  };
+
   const moveToNext = (currentAnswers: number[][]) => {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
@@ -129,7 +78,6 @@ export default function QuizPage() {
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
 
-  // Intro screen
   if (!started) {
     return (
       <main className="min-h-screen bg-quirksville flex items-center justify-center p-4 pb-safe">
@@ -335,46 +283,68 @@ export default function QuizPage() {
 
       </div>
 
-      {/* Interstitial Quote */}
-      {showInterstitial && (
+      {/* Lore Chapter Interstitial */}
+      {showLoreChapter && (
         <div className="fixed inset-0 flex items-center justify-center p-4 pb-safe z-50" style={{background: 'rgba(8,8,14,0.97)', backdropFilter: 'blur(20px)'}}>
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[#39FF14]/5 blur-[120px]" />
-            <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-[#E040FB]/8 blur-[100px]" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full bg-[#E040FB]/6 blur-[150px]" />
+            <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[300px] rounded-full bg-[#39FF14]/5 blur-[120px]" />
           </div>
 
-          <div className="relative z-10 max-w-2xl w-full text-center animate-in-zoom">
-            <div className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full" style={{background: 'rgba(57,255,20,0.08)', border: '1px solid rgba(57,255,20,0.2)'}}>
-              <span style={{width: 5, height: 5, borderRadius: '50%', background: '#39FF14', boxShadow: '0 0 8px #39FF14', display: 'inline-block'}} />
-              <span className="font-condensed text-xs uppercase tracking-[0.4em] text-[#39FF14]">Transmission from Quirksville</span>
+          <div className="relative z-10 max-w-2xl w-full animate-in-zoom">
+            {/* Chapter badge */}
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6" style={{background: 'rgba(224,64,251,0.1)', border: '1px solid rgba(224,64,251,0.3)'}}>
+                <span style={{width: 5, height: 5, borderRadius: '50%', background: '#E040FB', boxShadow: '0 0 8px #E040FB', display: 'inline-block'}} />
+                <span className="font-condensed text-xs uppercase tracking-[0.4em] text-[#E040FB]">Quirksville Lore</span>
+              </div>
+
+              <p className="font-condensed text-sm uppercase tracking-[0.35em] text-[#E040FB]/70 mb-3">
+                {activeLoreChapter.eyebrow}
+              </p>
+
+              <h2 className="font-display text-[clamp(2.5rem,8vw,4.5rem)] leading-none text-white mb-2" style={{textShadow: '0 0 60px rgba(224,64,251,0.3)'}}>
+                {activeLoreChapter.title}
+              </h2>
             </div>
 
-            <div className="font-display text-[8rem] leading-none text-[#39FF14]/10 select-none mb-[-2rem]">&ldquo;</div>
-
-            <p className="font-condensed italic text-xl sm:text-2xl md:text-3xl text-white leading-relaxed mb-8 px-2" style={{textShadow: '0 0 40px rgba(57,255,20,0.2)'}}>
-              {interstitialQuote.quote}
-            </p>
-
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#39FF14]/40" />
-              <div className="w-1 h-1 rounded-full bg-[#39FF14]/60" />
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#39FF14]/40" />
+            {/* Divider */}
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <div className="h-px w-20 bg-gradient-to-r from-transparent to-[#E040FB]/40" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#E040FB]" style={{boxShadow: '0 0 8px #E040FB'}} />
+              <div className="h-px w-20 bg-gradient-to-l from-transparent to-[#E040FB]/40" />
             </div>
 
-            <p className="font-display text-lg sm:text-xl text-white tracking-wider mb-1">
-              {interstitialQuote.author.toUpperCase()}
-            </p>
-            <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#39FF14]/70">
-              {interstitialQuote.title}
+            {/* Story body */}
+            <p className="font-condensed text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed text-center px-2 sm:px-6 mb-10" style={{textShadow: '0 0 40px rgba(224,64,251,0.1)'}}>
+              {activeLoreChapter.body}
             </p>
 
-            <div className="flex items-center justify-center gap-2 mt-10">
-              <span className="font-condensed text-xs uppercase tracking-widest text-slate-600">Continuing quest</span>
-              <span className="inline-flex gap-1">
-                {[0,1,2].map(i => (
-                  <span key={i} className="w-1 h-1 rounded-full bg-[#39FF14]/40" style={{animation: `pulse 1.2s ease-in-out ${i * 0.3}s infinite`}} />
-                ))}
-              </span>
+            {/* Chapter progress dots */}
+            <div className="flex items-center justify-center gap-3 mb-8">
+              {loreChapters.map((ch, i) => (
+                <div
+                  key={i}
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: ch.chapter === activeLoreChapter.chapter ? 24 : 8,
+                    height: 8,
+                    background: ch.chapter <= activeLoreChapter.chapter ? '#E040FB' : 'rgba(224,64,251,0.2)',
+                    boxShadow: ch.chapter === activeLoreChapter.chapter ? '0 0 12px rgba(224,64,251,0.6)' : 'none',
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* Continue button */}
+            <div className="text-center">
+              <button
+                onClick={dismissLoreChapter}
+                className="font-condensed font-bold text-sm sm:text-base uppercase tracking-[0.3em] px-10 py-3.5 transition-all duration-200 rounded-sm"
+                style={{background: 'rgba(224,64,251,0.12)', border: '1px solid rgba(224,64,251,0.5)', color: '#f0c8ff', boxShadow: '0 0 20px rgba(224,64,251,0.15)'}}
+              >
+                Continue Quest &rarr;
+              </button>
             </div>
           </div>
         </div>
