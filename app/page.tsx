@@ -63,7 +63,7 @@ export default function Home() {
               Discover Your Quirk
             </Link>
             <a
-              href="https://magiceden.io/collections/ethereum/quirkiesoriginals"
+              href="https://opensea.io/collection/quirkiesoriginals"
               target="_blank"
               rel="noopener noreferrer"
               className="font-condensed font-semibold text-lg uppercase tracking-widest px-10 py-4 border border-white/20 text-white/70 hover:border-white/50 hover:text-white transition-all duration-300 rounded-sm"
@@ -249,12 +249,12 @@ export default function Home() {
 
           <div className="text-center">
             <a
-              href="https://magiceden.io/collections/ethereum/quirkiesoriginals"
+              href="https://opensea.io/collection/quirkiesoriginals"
               target="_blank"
               rel="noopener noreferrer"
               className="font-condensed font-semibold text-sm uppercase tracking-widest text-[#39FF14] hover:text-white transition-colors"
             >
-              Browse on Magic Eden &rarr;
+              Browse on OpenSea &rarr;
             </a>
           </div>
         </div>
@@ -421,8 +421,8 @@ export default function Home() {
             <a href="https://twitter.com/quirkiesnft" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
               @quirkiesnft
             </a>
-            <a href="https://magiceden.io/collections/ethereum/quirkiesoriginals" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
-              Magic Eden
+            <a href="https://opensea.io/collection/quirkiesoriginals" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
+              OpenSea
             </a>
           </div>
         </div>

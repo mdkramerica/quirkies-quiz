@@ -11,7 +11,7 @@ const QUIRKIES_CONTRACT = '0xd4b7d9bb20fa20ddada9ecef8a7355ca983cccb1';
 const QUIRKLINGS_CONTRACT = '0x8f1b132e9fd2b9a2b210baa186bf1ae650adf7ac';
 const INX_CONTRACT = '0x1Dafd82031eff6863AdF3a25907310FaEE72Ca5f';
 
-const ME_BASE = 'https://magiceden.io/item-details/ethereum';
+const OS_BASE = 'https://opensea.io/assets/ethereum';
 
 export type CollectionId = 'quirkies' | 'quirklings' | 'inx';
 
@@ -27,7 +27,7 @@ function quirkie(tokenId: number): QuirkiesNFT {
     tokenId: String(tokenId),
     collection: 'quirkies',
     image: `${QUIRKIES_IMG}/${tokenId}.png`,
-    marketplaceUrl: `${ME_BASE}/${QUIRKIES_CONTRACT}/${tokenId}`,
+    marketplaceUrl: `${OS_BASE}/${QUIRKIES_CONTRACT}/${tokenId}`,
   };
 }
 
@@ -36,7 +36,7 @@ function quirkling(tokenId: number): QuirkiesNFT {
     tokenId: String(tokenId),
     collection: 'quirklings',
     image: `${QUIRKLINGS_IPFS}/${tokenId}.png`,
-    marketplaceUrl: `${ME_BASE}/${QUIRKLINGS_CONTRACT}/${tokenId}`,
+    marketplaceUrl: `${OS_BASE}/${QUIRKLINGS_CONTRACT}/${tokenId}`,
   };
 }
 
@@ -45,7 +45,7 @@ function inx(tokenId: number, imageFile: string): QuirkiesNFT {
     tokenId: String(tokenId),
     collection: 'inx',
     image: `${INX_CDN}/${imageFile}`,
-    marketplaceUrl: `${ME_BASE}/${INX_CONTRACT}/${tokenId}`,
+    marketplaceUrl: `${OS_BASE}/${INX_CONTRACT}/${tokenId}`,
   };
 }
 

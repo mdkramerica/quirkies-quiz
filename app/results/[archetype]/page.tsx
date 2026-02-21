@@ -215,7 +215,7 @@ export default function ResultPage() {
                 />
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{background: 'rgba(57,255,20,0.08)'}}>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span style={{fontFamily: '"Bebas Neue", sans-serif', fontSize: 'clamp(10px,3vw,14px)', color: '#39FF14', letterSpacing: '0.12em', background: 'rgba(8,8,14,0.85)', padding: '5px 10px', borderRadius: '2px'}}>VIEW ON MAGIC EDEN &rarr;</span>
+                    <span style={{fontFamily: '"Bebas Neue", sans-serif', fontSize: 'clamp(10px,3vw,14px)', color: '#39FF14', letterSpacing: '0.12em', background: 'rgba(8,8,14,0.85)', padding: '5px 10px', borderRadius: '2px'}}>VIEW ON OPENSEA &rarr;</span>
                   </div>
                 </div>
                 <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, padding: '6px 10px', background: 'linear-gradient(to top, rgba(8,8,14,0.95), transparent)'}}>
@@ -229,7 +229,7 @@ export default function ResultPage() {
           </div>
 
           <a
-            href="https://magiceden.io/collections/ethereum/quirkiesoriginals"
+            href="https://opensea.io/collection/quirkiesoriginals"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block font-condensed font-bold text-sm uppercase tracking-widest px-6 sm:px-8 py-4 border border-[#39FF14]/50 text-[#39FF14] hover:border-[#39FF14] hover:text-white hover:bg-[#39FF14]/10 transition-all duration-200 rounded-sm border-glow-lime"

@@ -188,7 +188,7 @@ export const questions: Question[] = [
       {
         text: 'Cautious — watching for red flags before committing',
         scores: { guardian: 3, og: 1 },
-        insight: 'Quirkies moved trading to Magic Eden from OpenSea. NFTs with map icons in their names are actively questing and can\'t be bought — a built-in protection mechanism.'
+        insight: 'NFTs with map icons in their names are actively questing and can\'t be bought on OpenSea — a built-in protection mechanism that rewards committed holders.'
       },
       {
         text: 'Calculating — figuring out the optimal play instantly',
