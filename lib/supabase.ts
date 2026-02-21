@@ -2,7 +2,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://npnqnsjmcyzkpoqynadr.supabase.co';
+const supabaseUrl = 'https://gmomanyagcwzpxllihuu.supabase.co';
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 export const supabase = supabaseKey

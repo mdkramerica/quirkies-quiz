@@ -32,7 +32,7 @@ export default function ResultPage() {
     }
   }, [archetype]);
 
-  const quizUrl = typeof window !== 'undefined' ? window.location.origin : 'https://quirkquiz.up.railway.app';
+  const quizUrl = typeof window !== 'undefined' ? window.location.origin : 'https://quirkies-quiz-production.up.railway.app';
   const emoji = archetypeEmojis[archetypeId] ?? '🎯';
 
   const tweetText = [
