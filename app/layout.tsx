@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#060a12',
+  themeColor: '#0a0a0f',
 };
 
 export const metadata: Metadata = {
-  title: "Discover Your Akutar | The Akuverse Quiz",
-  description: "12 questions. Real astronaut insights. Find the Akutar that matches your spirit. From the universe of Micah Johnson's Aku.",
+  title: "Discover Your Quirk | The Quirksville Quiz",
+  description: "12 questions. Quirksville vibes. Find which character from the Quirkies universe matches your energy. Quirkies, Quirklings & INX.",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#060a12]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0f]`}
       >
         {children}
       </body>

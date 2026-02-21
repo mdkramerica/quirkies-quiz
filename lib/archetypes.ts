@@ -1,14 +1,14 @@
-// Akutar Personality Archetypes
+// Quirksville Personality Archetypes
 
 export type ArchetypeId = 
-  | 'explorer'
-  | 'engineer'
-  | 'commander'
-  | 'scientist'
+  | 'shredder'
+  | 'builder'
+  | 'og'
+  | 'lorekeeper'
   | 'dreamer'
   | 'guardian'
-  | 'innovator'
-  | 'pilot';
+  | 'alchemist'
+  | 'shadow';
 
 export interface Archetype {
   id: ArchetypeId;
@@ -16,20 +16,20 @@ export interface Archetype {
   tagline: string;
   description: string;
   traits: {
-    helmet: string;
-    visor: string;
-    hand: string;
+    antenna: string;
+    face: string;
+    body: string;
     background: string;
-    team: string;
+    squad: string;
   };
   traitMeanings: {
-    helmet: string;
-    visor: string;
-    hand: string;
+    antenna: string;
+    face: string;
+    body: string;
     background: string;
-    team: string;
+    squad: string;
   };
-  realAstronauts: Array<{
+  cultureIcons: Array<{
     name: string;
     achievement: string;
     quote: string;
@@ -39,70 +39,70 @@ export interface Archetype {
 }
 
 export const archetypes: Record<ArchetypeId, Archetype> = {
-  explorer: {
-    id: 'explorer',
-    name: 'The Explorer',
-    tagline: 'You venture where others haven\'t',
-    description: 'You\'re driven by curiosity and the thrill of discovery. Where others see limits, you see horizons. Just like Aku, you believe anything is possible.',
+  shredder: {
+    id: 'shredder',
+    name: 'The Shredder',
+    tagline: 'You ride where others won\'t',
+    description: 'You live for the rush. Whether it\'s dropping into a halfpipe or diving into a new mint, you\'re always first in line for the thrill. Quirksville is your playground.',
     traits: {
-      helmet: 'Explorer Dome',
-      visor: 'Stars Reflection',
-      hand: 'Navigation Tools',
-      background: 'Deep Space',
-      team: 'Solo Pioneer'
+      antenna: 'Lightning Rod',
+      face: 'Stoked Grin',
+      body: 'Board Carrier',
+      background: 'Sunset Pier',
+      squad: 'Wave Riders'
     },
     traitMeanings: {
-      helmet: 'You face the unknown with clear vision and openness',
-      visor: 'You see possibility everywhere',
-      hand: 'You chart your own course',
-      background: 'Your dreams have no boundaries',
-      team: 'You blaze trails for others to follow'
+      antenna: 'You channel raw energy from every direction',
+      face: 'Your enthusiasm is contagious',
+      body: 'You\'re always ready to shred',
+      background: 'You thrive where the action is',
+      squad: 'You ride with the fearless ones'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Mae Jemison',
-        achievement: 'First Black woman in space',
-        quote: 'Never be limited by other people\'s limited imaginations.'
+        name: 'Tony Hawk',
+        achievement: 'Landed the first documented 900, revolutionized skateboarding',
+        quote: 'I won\'t quit skating until I am physically unable.'
       },
       {
-        name: 'Neil Armstrong',
-        achievement: 'First person on the Moon',
-        quote: 'That\'s one small step for man, one giant leap for mankind.'
+        name: 'Bethany Hamilton',
+        achievement: 'Returned to pro surfing after a shark attack at age 13',
+        quote: 'Courage doesn\'t mean you don\'t get afraid. Courage means you don\'t let fear stop you.'
       }
     ],
     qualities: [
-      'Curiosity-driven',
-      'Comfortable with uncertainty',
+      'Thrill-seeking',
+      'Fearless in the face of risk',
       'First to try new things',
       'Inspires others through action'
     ],
-    mission: 'Your Akutar explores uncharted territory, discovering what others thought impossible.'
+    mission: 'Your Quirkie shreds through Quirksville, turning every obstacle into a launch ramp.'
   },
-  
-  engineer: {
-    id: 'engineer',
-    name: 'The Engineer',
-    tagline: 'You build the impossible',
-    description: 'Systems, solutions, and structures—you make them work when others can\'t. Your Akutar keeps the mission running.',
+
+  builder: {
+    id: 'builder',
+    name: 'The Builder',
+    tagline: 'You construct what others only imagine',
+    description: 'Systems, smart contracts, and community infrastructure — you make the ecosystem work. Without you, Quirksville would still be a whitepaper.',
     traits: {
-      helmet: 'Technical Headset',
-      visor: 'HUD Display',
-      hand: 'Repair Tools',
-      background: 'Workshop Bay',
-      team: 'Systems Crew'
+      antenna: 'Signal Amplifier',
+      face: 'Focus Lens',
+      body: 'Tool Belt',
+      background: 'Workshop District',
+      squad: 'Dev Crew'
     },
     traitMeanings: {
-      helmet: 'You analyze and protect with precision',
-      visor: 'You see the data others miss',
-      hand: 'You fix what\'s broken, build what\'s needed',
-      background: 'Your strength comes from preparation',
-      team: 'You make sure everyone has what they need'
+      antenna: 'You pick up signals others miss',
+      face: 'You see through complexity to find solutions',
+      body: 'You always have the right tool for the job',
+      background: 'Your workshop is where the future gets built',
+      squad: 'You build alongside fellow creators'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Katherine Johnson',
-        achievement: 'NASA mathematician who calculated trajectories for Apollo 11',
-        quote: 'We will always have STEM with us. Some things will drop out of the public eye and go away, but there will always be science, engineering and technology.'
+        name: 'Vitalik Buterin',
+        achievement: 'Co-founder of Ethereum, enabled the NFT ecosystem',
+        quote: 'The thing that I often ask startups on top of Ethereum is, would you please tell me why using the Ethereum blockchain is better than using Excel?'
       }
     ],
     qualities: [
@@ -111,216 +111,216 @@ export const archetypes: Record<ArchetypeId, Archetype> = {
       'Builds reliable systems',
       'Thrives on technical challenges'
     ],
-    mission: 'Your Akutar builds the infrastructure that makes exploration possible.'
+    mission: 'Your Quirkie builds the infrastructure that keeps Quirksville running and growing.'
   },
 
-  commander: {
-    id: 'commander',
-    name: 'The Commander',
-    tagline: 'You lead with confidence',
-    description: 'Teams trust you to make the call. You chart the course for everyone. Your Akutar leads the mission.',
+  og: {
+    id: 'og',
+    name: 'The OG',
+    tagline: 'You set the standard others follow',
+    description: 'You were here before it was cool. Your conviction built the foundation of this community. When others look for direction, they look to you.',
     traits: {
-      helmet: 'Command Visor',
-      visor: 'Strategic View',
-      hand: 'Mission Flag',
-      background: 'Earth',
-      team: 'Fleet Commander'
+      antenna: 'Crown Signal',
+      face: 'Veteran Gaze',
+      body: 'OG Streetwear',
+      background: 'Quirksville Plaza',
+      squad: 'Founding Circle'
     },
     traitMeanings: {
-      helmet: 'You protect and direct with authority',
-      visor: 'You see the big picture',
-      hand: 'You carry the mission forward',
-      background: 'You remember where you came from',
-      team: 'You coordinate the whole crew'
+      antenna: 'Your signal rises above the noise',
+      face: 'You\'ve seen it all and stayed true',
+      body: 'You wear your history with pride',
+      background: 'You stand at the center of it all',
+      squad: 'You lead the original crew'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Sally Ride',
-        achievement: 'First American woman in space, later directed NASA programs',
-        quote: 'All adventures, especially into new territory, are scary.'
+        name: 'Stacy Peralta',
+        achievement: 'Legendary skater, Zephyr team co-founder, shaped modern skate culture',
+        quote: 'Skateboarding teaches you how to take a releasing, and to get up and keep going.'
       }
     ],
     qualities: [
       'Natural leader',
-      'Strategic thinker',
+      'Community-first mindset',
       'Decisive under pressure',
-      'Builds team cohesion'
+      'Builds culture through example'
     ],
-    mission: 'Your Akutar leads the fleet, making decisions that shape the future.'
+    mission: 'Your Quirkie leads Quirksville with the conviction of someone who believed from day one.'
   },
 
-  scientist: {
-    id: 'scientist',
-    name: 'The Scientist',
-    tagline: 'Knowledge is your North Star',
-    description: 'You question, test, and prove. Your Akutar expands what humanity knows.',
+  lorekeeper: {
+    id: 'lorekeeper',
+    name: 'The Lore Keeper',
+    tagline: 'You hold the keys to the story',
+    description: 'Every quest, every burn, every chapter of the Great War — you know it by heart. You\'re the living memory of Quirksville, and you make sure the story never gets lost.',
     traits: {
-      helmet: 'Research Dome',
-      visor: 'Analysis Lens',
-      hand: 'Scientific Instruments',
-      background: 'Laboratory',
-      team: 'Research Team'
+      antenna: 'Archive Receiver',
+      face: 'Scholar\'s Gaze',
+      body: 'Scroll Keeper',
+      background: 'The Great Library',
+      squad: 'Chroniclers Guild'
     },
     traitMeanings: {
-      helmet: 'You protect your curiosity',
-      visor: 'You examine everything closely',
-      hand: 'You measure and understand',
-      background: 'Your lab is where discoveries happen',
-      team: 'You collaborate with fellow researchers'
+      antenna: 'You receive transmissions from Quirksville\'s past',
+      face: 'You study every detail others overlook',
+      body: 'You carry the weight of the story',
+      background: 'Your knowledge fills entire archives',
+      squad: 'You preserve history with fellow keepers'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Ellen Ochoa',
-        achievement: 'First Latina in space, director of Johnson Space Center',
-        quote: 'Don\'t be afraid to reach for the stars. I believe a good education can take you anywhere on Earth and beyond.'
+        name: 'Punk6529',
+        achievement: 'Influential NFT collector and cultural historian of the digital art movement',
+        quote: 'NFTs are important because they will be the mechanism by which our cultural heritage is preserved digitally.'
       }
     ],
     qualities: [
-      'Methodical',
-      'Knowledge-seeking',
-      'Data-driven',
-      'Expands understanding'
+      'Methodical researcher',
+      'Deep knowledge seeker',
+      'Community historian',
+      'Connects past to future'
     ],
-    mission: 'Your Akutar conducts experiments that change what we know about the universe.'
+    mission: 'Your Quirkie guards the lore of Quirksville, making sure every chapter is remembered.'
   },
 
   dreamer: {
     id: 'dreamer',
     name: 'The Dreamer',
-    tagline: 'You see what could be',
-    description: 'Imagination fuels your journey. You reach for stars others haven\'t imagined. Your Akutar turns dreams into reality.',
+    tagline: 'You imagine worlds that don\'t exist yet',
+    description: 'While others see what Quirksville is, you see what it could become. Your vision stretches beyond the next drop — you\'re designing the future of the entire ecosystem.',
     traits: {
-      helmet: 'Vision Sphere',
-      visor: 'Horizon Gaze',
-      hand: 'Star Compass',
-      background: 'Nebula',
-      team: 'Dream Collective'
+      antenna: 'Vision Pulse',
+      face: 'Horizon Gaze',
+      body: 'Star Compass',
+      background: 'Neon Skyline',
+      squad: 'Visionary Collective'
     },
     traitMeanings: {
-      helmet: 'Your dreams are bigger than limitations',
-      visor: 'You see the future before it arrives',
-      hand: 'You navigate by vision, not maps',
-      background: 'Your origins are as vast as possibility',
-      team: 'You inspire others to dream bigger'
+      antenna: 'You pick up frequencies from the future',
+      face: 'You see possibilities before anyone else',
+      body: 'You navigate by vision, not just data',
+      background: 'Your dreams light up the horizon',
+      squad: 'You inspire others to think bigger'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Guion Bluford',
-        achievement: 'First African American in space',
-        quote: 'I wanted to set the standard, do the best job possible so that other people would be comfortable with African-Americans flying in space.'
+        name: 'Virgil Abloh',
+        achievement: 'Founder of Off-White, artistic director at Louis Vuitton, redefined streetwear',
+        quote: 'Everything I do is for the 17-year-old version of myself.'
       }
     ],
     qualities: [
-      'Visionary',
-      'Idealistic',
-      'Inspiring',
-      'Future-focused'
+      'Visionary thinker',
+      'Future-focused',
+      'Inspires the community',
+      'Turns ideas into movements'
     ],
-    mission: 'Your Akutar imagines worlds that don\'t exist yet—and builds them.'
+    mission: 'Your Quirkie dreams up the next era of Quirksville — and makes believers out of everyone.'
   },
 
   guardian: {
     id: 'guardian',
     name: 'The Guardian',
-    tagline: 'You protect what matters',
-    description: 'The mission, the crew, the future. Your Akutar stands watch when others rest.',
+    tagline: 'You defend what the community built',
+    description: 'When the INX attack, you\'re on the front line. You protect Quirksville with Quirkling energy — loyal, brave, and always ready. The community sleeps easy because you don\'t.',
     traits: {
-      helmet: 'Shield Dome',
-      visor: 'Protective Scan',
-      hand: 'Emergency Kit',
-      background: 'Station Watch',
-      team: 'Security Detail'
+      antenna: 'Shield Beacon',
+      face: 'Watchful Eyes',
+      body: 'Battle Ready',
+      background: 'Quirksville Walls',
+      squad: 'Quirkling Defense Force'
     },
     traitMeanings: {
-      helmet: 'You safeguard against threats',
-      visor: 'You spot danger before it arrives',
-      hand: 'You\'re always prepared',
-      background: 'Your vigilance keeps everyone safe',
-      team: 'You watch over the whole crew'
+      antenna: 'You detect threats before they arrive',
+      face: 'Nothing gets past your watch',
+      body: 'You\'re always geared up and ready',
+      background: 'You patrol the borders of Quirksville',
+      squad: 'You stand with the Quirklings in defense'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Chris Hadfield',
-        achievement: 'Canadian astronaut, commander of ISS',
-        quote: 'Preparation is not only about minimizing bad results, it\'s about maximizing favorable outcomes.'
+        name: 'Laird Hamilton',
+        achievement: 'Big wave surfing pioneer who pushed the limits of what\'s survivable',
+        quote: 'Make sure your worst enemy doesn\'t live between your own two ears.'
       }
     ],
     qualities: [
-      'Protective',
-      'Reliable',
-      'Prepared for emergencies',
-      'Team-focused'
+      'Fiercely protective',
+      'Reliable under pressure',
+      'Always prepared',
+      'Community-first loyalty'
     ],
-    mission: 'Your Akutar ensures everyone makes it home safely.'
+    mission: 'Your Quirkie stands guard over Quirksville, ensuring the community stays strong against any threat.'
   },
 
-  innovator: {
-    id: 'innovator',
-    name: 'The Innovator',
-    tagline: 'You write your own rules',
-    description: 'Creativity is your superpower. You push boundaries and invent tomorrow. Your Akutar builds what\'s never been built.',
+  alchemist: {
+    id: 'alchemist',
+    name: 'The Alchemist',
+    tagline: 'You turn GOO into gold',
+    description: 'Burns, quests, pyramids — you see opportunity where others see complexity. You experiment with the mechanics, hack the meta, and always find the edge. GOO runs through your veins.',
     traits: {
-      helmet: 'Prototype Gear',
-      visor: 'Experimental Lens',
-      hand: 'Invention Tools',
-      background: 'Innovation Lab',
-      team: 'R&D Squad'
+      antenna: 'GOO Sensor',
+      face: 'Experiment Eyes',
+      body: 'Alchemist\'s Kit',
+      background: 'The Pyramid Chamber',
+      squad: 'GOO Masters Guild'
     },
     traitMeanings: {
-      helmet: 'You test what others think is impossible',
-      visor: 'You see solutions no one else imagines',
-      hand: 'You create new tools for new problems',
-      background: 'Your workshop is where the future begins',
-      team: 'You collaborate with fellow inventors'
+      antenna: 'You sense GOO opportunities instantly',
+      face: 'You see value others overlook',
+      body: 'You carry the tools of transformation',
+      background: 'The Pyramid of Incineration is your domain',
+      squad: 'You collaborate with fellow masters of the burn'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Elon Musk',
-        achievement: 'SpaceX founder, revolutionizing space access',
-        quote: 'When something is important enough, you do it even if the odds are not in your favor.'
+        name: 'Beeple',
+        achievement: 'Digital artist whose Everydays sold for $69M, pioneered the NFT art movement',
+        quote: 'The technology is just a tool. The art is what matters.'
       }
     ],
     qualities: [
-      'Creative problem-solver',
-      'Risk-taker',
-      'Thinks differently',
-      'Builds the future'
+      'Creative strategist',
+      'Risk-taker with purpose',
+      'Sees opportunity in complexity',
+      'Masters the meta'
     ],
-    mission: 'Your Akutar invents technologies that change how we explore space.'
+    mission: 'Your Quirkie experiments with the alchemy of Quirksville — turning burns into bounty and GOO into legend.'
   },
 
-  pilot: {
-    id: 'pilot',
-    name: 'The Pilot',
-    tagline: 'You fly where others fear',
-    description: 'Quick, decisive, unstoppable. You navigate chaos like second nature. Your Akutar commands the helm.',
+  shadow: {
+    id: 'shadow',
+    name: 'The Shadow',
+    tagline: 'You play by your own rules',
+    description: 'INX energy runs deep. You don\'t follow the crowd — you move in the dark, make power plays, and keep everyone guessing. Edgy, strategic, and always one step ahead.',
     traits: {
-      helmet: 'Flight Helm',
-      visor: 'Tactical Display',
-      hand: 'Control Stick',
-      background: 'Cockpit View',
-      team: 'Flight Crew'
+      antenna: 'Dark Frequency',
+      face: 'INX Mask',
+      body: 'Stealth Gear',
+      background: 'The Deep',
+      squad: 'INX Operatives'
     },
     traitMeanings: {
-      helmet: 'You stay focused under pressure',
-      visor: 'You react faster than others think',
-      hand: 'You control the journey',
-      background: 'Your view is always forward',
-      team: 'You coordinate with precision'
+      antenna: 'You tune into frequencies others can\'t hear',
+      face: 'Your intentions stay hidden until you strike',
+      body: 'You move without being detected',
+      background: 'You operate from the depths',
+      squad: 'You run with the INX — feared and respected'
     },
-    realAstronauts: [
+    cultureIcons: [
       {
-        name: 'Buzz Aldrin',
-        achievement: 'Lunar Module Pilot for Apollo 11',
-        quote: 'I believe that space travel will one day become as common as airline travel is today.'
+        name: 'Banksy',
+        achievement: 'Anonymous street artist whose work challenges authority and convention',
+        quote: 'Art should comfort the disturbed and disturb the comfortable.'
       }
     ],
     qualities: [
-      'Action-oriented',
-      'Quick-thinking',
-      'Adaptable',
-      'Thrives in motion'
+      'Strategically minded',
+      'Independent operator',
+      'Unpredictable edge',
+      'Thrives in chaos'
     ],
-    mission: 'Your Akutar pilots the ship through the most dangerous missions.'
+    mission: 'Your Quirkie moves through the shadows of Quirksville — an INX force that keeps the game interesting.'
   }
 };

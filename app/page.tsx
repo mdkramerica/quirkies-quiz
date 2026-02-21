@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { homepageGallery } from '@/lib/akutars';
+import { homepageGallery, collectionLabels } from '@/lib/quirkies';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-akuverse text-white overflow-x-hidden">
+    <main className="min-h-screen bg-quirksville text-white overflow-x-hidden">
 
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 glass-dark border-b border-cyan-500/10">
-        <span className="font-display text-2xl tracking-widest text-white">ΛKU</span>
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 glass-dark border-b border-lime-500/10">
+        <span className="font-display text-2xl tracking-widest text-white">QUIRKIES</span>
         <Link
           href="/quiz"
-          className="font-condensed font-semibold text-sm uppercase tracking-widest px-5 py-2 border border-cyan-400/40 text-cyan-300 hover:border-cyan-400 hover:text-white hover:bg-cyan-400/10 transition-all duration-200 rounded-sm"
+          className="font-condensed font-semibold text-sm uppercase tracking-widest px-5 py-2 border border-[#39FF14]/40 text-[#39FF14] hover:border-[#39FF14] hover:text-white hover:bg-[#39FF14]/10 transition-all duration-200 rounded-sm"
         >
           Take the Quiz
         </Link>
@@ -22,56 +22,53 @@ export default function Home() {
 
         {/* Ambient glow orbs */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px]" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-[#39FF14]/5 blur-[120px]" />
           <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] rounded-full bg-purple-900/20 blur-[100px]" />
-          <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-blue-900/15 blur-[80px]" />
+          <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-[#E040FB]/10 blur-[80px]" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto">
 
-          {/* Eyebrow */}
-          <p className="font-condensed text-sm uppercase tracking-[0.4em] text-cyan-400 mb-6 animate-in" style={{animationDelay: '0ms'}}>
-            By Micah Johnson
+          <p className="font-condensed text-sm uppercase tracking-[0.4em] text-[#39FF14] mb-6 animate-in" style={{animationDelay: '0ms'}}>
+            Welcome to Quirksville
           </p>
 
-          {/* Main headline */}
-          <h1 className="font-display text-[clamp(4rem,14vw,10rem)] leading-none text-white text-glow-cyan mb-6 animate-in" style={{animationDelay: '100ms'}}>
-            WELCOME TO<br />THE AKUVERSE
+          <h1 className="font-display text-[clamp(4rem,14vw,10rem)] leading-none text-white text-glow-lime mb-6 animate-in" style={{animationDelay: '100ms'}}>
+            EMBRACE<br />YOUR QUIRK
           </h1>
 
           {/* Divider */}
           <div className="flex items-center justify-center gap-4 mb-8 animate-in" style={{animationDelay: '200ms'}}>
-            <div className="h-px w-24 bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" style={{boxShadow: '0 0 8px #00d4ff'}} />
-            <div className="h-px w-24 bg-gradient-to-l from-transparent to-cyan-400/60" />
+            <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#39FF14]/60" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#39FF14]" style={{boxShadow: '0 0 8px #39FF14'}} />
+            <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#39FF14]/60" />
           </div>
 
-          {/* Quote */}
-          <p className="font-condensed italic text-2xl md:text-3xl text-amber-300 mb-4 animate-in" style={{animationDelay: '250ms'}}>
-            "Can astronauts be Black?"
+          <p className="font-condensed italic text-2xl md:text-3xl text-[#E040FB] mb-4 animate-in" style={{animationDelay: '250ms'}}>
+            &ldquo;We celebrate our own and everyone else&apos;s quirks.&rdquo;
           </p>
           <p className="font-condensed text-lg text-slate-300 mb-2 animate-in" style={{animationDelay: '300ms'}}>
-            A young boy's question.&nbsp;&nbsp;An artist's answer.
+            An art-based project rooted in surf, skate &amp; streetwear culture.
           </p>
           <p className="font-condensed font-semibold text-xl text-white mb-12 animate-in" style={{animationDelay: '350ms'}}>
-            A universe born from believing.
+            Quirkies. Quirklings. INX. One universe.
           </p>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-in" style={{animationDelay: '400ms'}}>
             <Link
               href="/quiz"
-              className="font-condensed font-bold text-lg uppercase tracking-widest px-10 py-4 bg-cyan-400/10 border border-cyan-400/60 text-cyan-300 hover:bg-cyan-400/20 hover:border-cyan-400 hover:text-white transition-all duration-300 rounded-sm border-glow-cyan"
+              className="font-condensed font-bold text-lg uppercase tracking-widest px-10 py-4 bg-[#39FF14]/10 border border-[#39FF14]/60 text-[#39FF14] hover:bg-[#39FF14]/20 hover:border-[#39FF14] hover:text-white transition-all duration-300 rounded-sm border-glow-lime"
             >
-              Discover Your Akutar ✦
+              Discover Your Quirk
             </Link>
             <a
-              href="https://www.penguinrandomhouse.com/books/746514/aku-journey-to-ibra-by-micah-johnson/"
+              href="https://magiceden.io/collections/ethereum/quirkiesoriginals"
               target="_blank"
               rel="noopener noreferrer"
               className="font-condensed font-semibold text-lg uppercase tracking-widest px-10 py-4 border border-white/20 text-white/70 hover:border-white/50 hover:text-white transition-all duration-300 rounded-sm"
             >
-              Pre-Order the Book
+              Explore the Collection
             </a>
           </div>
         </div>
@@ -79,43 +76,42 @@ export default function Home() {
         {/* Floating NFT previews — desktop only */}
         <div className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute top-1/3 left-8 -translate-y-1/2 opacity-70 animate-in" style={{animationDelay: '500ms'}}>
-            <div style={{border: '1px solid rgba(0,212,255,0.35)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 24px rgba(0,212,255,0.15)', width: 110, height: 110}}>
-              <Image src={homepageGallery[0].image} alt={`Akutar #${homepageGallery[0].tokenId}`} width={110} height={110} style={{objectFit: 'cover'}} />
+            <div style={{border: '1px solid rgba(57,255,20,0.35)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 24px rgba(57,255,20,0.15)', width: 110, height: 110}}>
+              <Image src={homepageGallery[0].image} alt={`${collectionLabels[homepageGallery[0].collection]} #${homepageGallery[0].tokenId}`} width={110} height={110} style={{objectFit: 'cover'}} />
             </div>
-            <p style={{textAlign: 'center', color: 'rgba(0,212,255,0.6)', fontSize: '10px', fontFamily: '"Barlow Condensed", sans-serif', letterSpacing: '0.15em', marginTop: '6px'}}>#{homepageGallery[0].tokenId}</p>
+            <p style={{textAlign: 'center', color: 'rgba(57,255,20,0.6)', fontSize: '10px', fontFamily: '"Barlow Condensed", sans-serif', letterSpacing: '0.15em', marginTop: '6px'}}>#{homepageGallery[0].tokenId}</p>
           </div>
           <div className="absolute top-1/4 right-8 opacity-70 animate-in" style={{animationDelay: '600ms'}}>
-            <div style={{border: '1px solid rgba(0,212,255,0.35)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 24px rgba(0,212,255,0.15)', width: 110, height: 110}}>
-              <Image src={homepageGallery[1].image} alt={`Akutar #${homepageGallery[1].tokenId}`} width={110} height={110} style={{objectFit: 'cover'}} />
+            <div style={{border: '1px solid rgba(57,255,20,0.35)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 24px rgba(57,255,20,0.15)', width: 110, height: 110}}>
+              <Image src={homepageGallery[6].image} alt={`${collectionLabels[homepageGallery[6].collection]} #${homepageGallery[6].tokenId}`} width={110} height={110} style={{objectFit: 'cover'}} />
             </div>
-            <p style={{textAlign: 'center', color: 'rgba(0,212,255,0.6)', fontSize: '10px', fontFamily: '"Barlow Condensed", sans-serif', letterSpacing: '0.15em', marginTop: '6px'}}>#{homepageGallery[1].tokenId}</p>
+            <p style={{textAlign: 'center', color: 'rgba(224,64,251,0.6)', fontSize: '10px', fontFamily: '"Barlow Condensed", sans-serif', letterSpacing: '0.15em', marginTop: '6px'}}>INX #{homepageGallery[6].tokenId}</p>
           </div>
           <div className="absolute bottom-1/3 left-16 opacity-50 animate-in" style={{animationDelay: '700ms'}}>
-            <div style={{border: '1px solid rgba(124,58,237,0.4)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 20px rgba(124,58,237,0.15)', width: 80, height: 80}}>
-              <Image src={homepageGallery[2].image} alt={`Akutar #${homepageGallery[2].tokenId}`} width={80} height={80} style={{objectFit: 'cover'}} />
+            <div style={{border: '1px solid rgba(123,47,255,0.4)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 20px rgba(123,47,255,0.15)', width: 80, height: 80}}>
+              <Image src={homepageGallery[4].image} alt={`${collectionLabels[homepageGallery[4].collection]} #${homepageGallery[4].tokenId}`} width={80} height={80} style={{objectFit: 'cover'}} />
             </div>
           </div>
           <div className="absolute bottom-1/4 right-16 opacity-50 animate-in" style={{animationDelay: '800ms'}}>
-            <div style={{border: '1px solid rgba(124,58,237,0.4)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 20px rgba(124,58,237,0.15)', width: 80, height: 80}}>
-              <Image src={homepageGallery[3].image} alt={`Akutar #${homepageGallery[3].tokenId}`} width={80} height={80} style={{objectFit: 'cover'}} />
+            <div style={{border: '1px solid rgba(123,47,255,0.4)', borderRadius: '4px', overflow: 'hidden', boxShadow: '0 0 20px rgba(123,47,255,0.15)', width: 80, height: 80}}>
+              <Image src={homepageGallery[3].image} alt={`${collectionLabels[homepageGallery[3].collection]} #${homepageGallery[3].tokenId}`} width={80} height={80} style={{objectFit: 'cover'}} />
             </div>
           </div>
         </div>
 
         {/* Scroll hint */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-          <div className="w-px h-12 bg-gradient-to-b from-transparent to-cyan-400" />
+          <div className="w-px h-12 bg-gradient-to-b from-transparent to-[#39FF14]" />
         </div>
       </section>
 
       {/* Mission Statement */}
       <section className="relative py-14 sm:py-20 px-4">
         <div className="max-w-3xl mx-auto">
-          <div className="glass border border-cyan-500/20 border-glow-cyan rounded-sm p-6 sm:p-10 text-center">
+          <div className="glass border border-[#39FF14]/20 border-glow-lime rounded-sm p-6 sm:p-10 text-center">
             <p className="font-condensed text-lg sm:text-xl text-slate-200 leading-relaxed">
-              Aku represents every child who's ever wondered if space is for them.
-              Through storytelling, art, and community, we're proving that{' '}
-              <span className="text-cyan-300 font-semibold">the stars belong to everyone</span>.
+              Quirkies is a cutting-edge streetwear brand born from Web3. We celebrate individuality, creativity, and community — proving that{' '}
+              <span className="text-[#39FF14] font-semibold">everyone&apos;s quirks deserve to shine</span>.
             </p>
           </div>
         </div>
@@ -126,62 +122,64 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
 
           <div className="text-center mb-10 sm:mb-14">
-            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-cyan-400 mb-2">The Universe</p>
+            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-[#39FF14] mb-2">The Universe</p>
             <h2 className="font-display text-4xl sm:text-6xl md:text-7xl text-white">THREE PILLARS</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
 
-            {/* Story */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-cyan-400/40 hover-glow transition-all duration-300">
-              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-cyan-400 mb-4">Chapter I</p>
-              <h3 className="font-display text-4xl text-white mb-4">THE STORY</h3>
-              <div className="h-px bg-gradient-to-r from-cyan-400/40 to-transparent mb-6" />
+            {/* The Characters */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#39FF14]/40 hover-glow transition-all duration-300">
+              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#39FF14] mb-4">Chapter I</p>
+              <h3 className="font-display text-4xl text-white mb-4">THE CHARACTERS</h3>
+              <div className="h-px bg-gradient-to-r from-[#39FF14]/40 to-transparent mb-6" />
               <p className="font-condensed text-slate-300 mb-6 leading-relaxed">
-                Aku: Journey to Ibra — award-winning middle-grade sci-fi adventure from MLB player turned digital artist Micah Johnson.
+                5,000 Quirkies Originals. 10,000 Quirklings. 2,500 INX. Three collections, one universe — Quirksville.
               </p>
               <a
-                href="https://www.penguinrandomhouse.com/books/746514/aku-journey-to-ibra-by-micah-johnson/"
+                href="https://www.quirkies360.com/nft"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-sm uppercase tracking-widest text-cyan-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-sm uppercase tracking-widest text-[#39FF14] hover:text-white transition-colors"
               >
-                Pre-Order Now →
+                Explore Collections &rarr;
               </a>
             </div>
 
-            {/* Project */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-cyan-400/40 hover-glow transition-all duration-300">
-              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-cyan-400 mb-4">Chapter II</p>
-              <h3 className="font-display text-4xl text-white mb-4">THE PROJECT</h3>
-              <div className="h-px bg-gradient-to-r from-cyan-400/40 to-transparent mb-6" />
+            {/* The Culture */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#39FF14]/40 hover-glow transition-all duration-300">
+              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#E040FB] mb-4">Chapter II</p>
+              <h3 className="font-display text-4xl text-white mb-4">THE CULTURE</h3>
+              <div className="h-px bg-gradient-to-r from-[#E040FB]/40 to-transparent mb-6" />
               <p className="font-condensed text-slate-300 mb-6 leading-relaxed">
-                14,833 Akutars — a community-owned universe of representation, proving diversity belongs at the frontier.
+                Surf. Skate. Streetwear. Quirkies blends action-sports culture with Web3 innovation and tech-enabled apparel.
               </p>
               <a
-                href="https://opensea.io/collection/akutars"
+                href="https://quirkiesstreetwear.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-sm uppercase tracking-widest text-cyan-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-sm uppercase tracking-widest text-[#E040FB] hover:text-white transition-colors"
               >
-                Explore Collection →
+                Shop Streetwear &rarr;
               </a>
             </div>
 
-            {/* Mission */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-cyan-400/40 hover-glow transition-all duration-300">
-              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-cyan-400 mb-4">Chapter III</p>
-              <h3 className="font-display text-4xl text-white mb-4">THE MISSION</h3>
-              <div className="h-px bg-gradient-to-r from-cyan-400/40 to-transparent mb-6" />
+            {/* The Quest */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#39FF14]/40 hover-glow transition-all duration-300">
+              <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#FF6B00] mb-4">Chapter III</p>
+              <h3 className="font-display text-4xl text-white mb-4">THE QUEST</h3>
+              <div className="h-px bg-gradient-to-r from-[#FF6B00]/40 to-transparent mb-6" />
               <p className="font-condensed text-slate-300 mb-6 leading-relaxed">
-                Diversity in STEM. Dreaming without limits. Proving that anyone — from any background — can reach the stars.
+                GOO questing, the Pyramid of Incineration, the Great Burn — an evolving ecosystem of rewards and strategy.
               </p>
-              <Link
-                href="/quiz"
-                className="font-condensed font-semibold text-sm uppercase tracking-widest text-cyan-400 hover:text-white transition-colors"
+              <a
+                href="https://www.quirkies360.com/questing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-condensed font-semibold text-sm uppercase tracking-widest text-[#FF6B00] hover:text-white transition-colors"
               >
-                Find Your Role →
-              </Link>
+                Learn About Questing &rarr;
+              </a>
             </div>
           </div>
         </div>
@@ -190,23 +188,22 @@ export default function Home() {
       {/* Quiz CTA Banner */}
       <section className="py-16 sm:py-24 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="relative glass-dark border border-cyan-400/20 border-glow-cyan rounded-sm p-8 sm:p-12 md:p-14 text-center overflow-hidden">
-            {/* BG glow */}
+          <div className="relative glass-dark border border-[#39FF14]/20 border-glow-lime rounded-sm p-8 sm:p-12 md:p-14 text-center overflow-hidden">
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-40 rounded-full bg-cyan-500/8 blur-[80px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-40 rounded-full bg-[#39FF14]/5 blur-[80px]" />
             </div>
-            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-cyan-400 mb-4">Discover Your Akutar</p>
-            <h2 className="font-display text-[clamp(2.8rem,10vw,8rem)] leading-none text-white text-glow-cyan mb-5 sm:mb-6">
-              WHO ARE YOU<br />IN THE AKUVERSE?
+            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-[#39FF14] mb-4">Discover Your Quirk</p>
+            <h2 className="font-display text-[clamp(2.8rem,10vw,8rem)] leading-none text-white text-glow-lime mb-5 sm:mb-6">
+              WHO ARE YOU<br />IN QUIRKSVILLE?
             </h2>
             <p className="font-condensed text-lg sm:text-xl text-slate-300 mb-8 sm:mb-10 max-w-xl mx-auto">
-              12 questions. Real astronaut insights. One Akutar that matches your spirit.
+              12 questions. Quirksville vibes. Find which character from the Quirkies universe matches your energy.
             </p>
             <Link
               href="/quiz"
-              className="inline-block font-condensed font-bold text-base sm:text-xl uppercase tracking-widest px-8 sm:px-14 py-4 sm:py-5 bg-cyan-400/15 border border-cyan-400/70 text-cyan-300 hover:bg-cyan-400/25 hover:border-cyan-400 hover:text-white transition-all duration-300 rounded-sm border-glow-cyan"
+              className="inline-block font-condensed font-bold text-base sm:text-xl uppercase tracking-widest px-8 sm:px-14 py-4 sm:py-5 bg-[#39FF14]/15 border border-[#39FF14]/70 text-[#39FF14] hover:bg-[#39FF14]/25 hover:border-[#39FF14] hover:text-white transition-all duration-300 rounded-sm border-glow-lime"
             >
-              Begin Your Mission ✦
+              Begin Your Quest
             </Link>
           </div>
         </div>
@@ -216,18 +213,18 @@ export default function Home() {
       <section className="py-14 sm:py-20 px-4 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
-            <p className="font-condensed text-xs uppercase tracking-[0.4em] text-cyan-400 mb-2">The Collection</p>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl text-white mb-3 sm:mb-4">14,833 AKUTARS</h2>
+            <p className="font-condensed text-xs uppercase tracking-[0.4em] text-[#39FF14] mb-2">The Collections</p>
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl text-white mb-3 sm:mb-4">THE QUIRKSVILLE NFTs</h2>
             <p className="font-condensed text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-              Every Akutar is unique. Every one has a story. Take the quiz to discover which one matches your spirit.
+              Quirkies Originals, Quirklings, and INX — each one is unique, each one tells a story.
             </p>
           </div>
 
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 sm:gap-3 mb-8 sm:mb-10">
             {homepageGallery.map((nft) => (
               <a
-                key={nft.tokenId}
-                href={nft.openseaUrl}
+                key={`${nft.collection}-${nft.tokenId}`}
+                href={nft.marketplaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative overflow-hidden"
@@ -235,15 +232,15 @@ export default function Home() {
               >
                 <Image
                   src={nft.image}
-                  alt={`Akutar #${nft.tokenId}`}
+                  alt={`${collectionLabels[nft.collection]} #${nft.tokenId}`}
                   width={180}
                   height={180}
                   style={{objectFit: 'cover', width: '100%', height: 'auto', display: 'block', transition: 'transform 0.3s'}}
                   className="group-hover:scale-110"
                 />
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{background: 'rgba(0,212,255,0.15)', borderBottom: '2px solid rgba(0,212,255,0.7)'}}>
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{background: 'rgba(57,255,20,0.15)', borderBottom: '2px solid rgba(57,255,20,0.7)'}}>
                   <div className="absolute bottom-0 left-0 right-0 p-1.5">
-                    <p style={{fontFamily: '"Barlow Condensed", sans-serif', fontSize: '10px', color: '#00d4ff', letterSpacing: '0.1em', textAlign: 'center'}}>#{nft.tokenId}</p>
+                    <p style={{fontFamily: '"Barlow Condensed", sans-serif', fontSize: '10px', color: '#39FF14', letterSpacing: '0.1em', textAlign: 'center'}}>#{nft.tokenId}</p>
                   </div>
                 </div>
               </a>
@@ -252,130 +249,128 @@ export default function Home() {
 
           <div className="text-center">
             <a
-              href="https://opensea.io/collection/akutars"
+              href="https://magiceden.io/collections/ethereum/quirkiesoriginals"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-condensed font-semibold text-sm uppercase tracking-widest text-cyan-400 hover:text-white transition-colors"
+              className="font-condensed font-semibold text-sm uppercase tracking-widest text-[#39FF14] hover:text-white transition-colors"
             >
-              View All 14,833 on OpenSea →
+              Browse on Magic Eden &rarr;
             </a>
           </div>
         </div>
       </section>
 
-      {/* Impact & Giving */}
+      {/* Ecosystem */}
       <section className="py-14 sm:py-20 px-4 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
 
           <div className="text-center mb-10 sm:mb-14">
-            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-amber-400 mb-2">Beyond the Art</p>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl text-white mb-4">IMPACT & GIVING</h2>
+            <p className="font-condensed text-sm uppercase tracking-[0.4em] text-[#FF6B00] mb-2">The Ecosystem</p>
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl text-white mb-4">QUIRKSVILLE WORLD</h2>
             <p className="font-condensed text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-              Aku was never just an NFT. From space missions to scholarships, Micah has used the Akuverse to change lives.
+              Quirkies is more than art. It&apos;s a living ecosystem of questing, burns, lore, and community.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
 
-            {/* 1 — Art to Space */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-amber-400/30 transition-all duration-300 hover-glow-gold">
+            {/* GOO Questing */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#FF6B00]/30 transition-all duration-300 hover-glow-orange">
               <div className="flex items-start gap-4 mb-5">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)'}}>
-                  🛸
+                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(255,107,0,0.12)', border: '1px solid rgba(255,107,0,0.3)'}}>
+                  🧪
                 </div>
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-amber-400 mb-1">Historic First</p>
-                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">FIRST NFT IN SPACE</h3>
+                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#FF6B00] mb-1">Currency</p>
+                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">GOO QUESTING</h3>
                 </div>
               </div>
-              <div className="h-px bg-gradient-to-r from-amber-400/30 to-transparent mb-5" />
+              <div className="h-px bg-gradient-to-r from-[#FF6B00]/30 to-transparent mb-5" />
               <p className="font-condensed text-slate-300 leading-relaxed mb-5 text-sm sm:text-base">
-                Aku&apos;s digital file was beamed to the International Space Station, orbiting 125,000+ miles above Earth — making it the first NFT artwork ever to travel to space. The auction proceeds went directly to{' '}
-                <span className="text-amber-300 font-semibold">Students for the Exploration and Development of Space (SEDS)</span>, a 501(c)(3) nonprofit empowering the next generation of space explorers.
+                Team a Quirkie with one or more Quirklings to quest for <span className="text-[#FF6B00] font-semibold">GOO</span> — the off-chain XP currency of Quirksville. Alpha Sets earn 2.5x, 1-of-1s earn even more.
               </p>
               <a
-                href="https://spacenews.com/the-race-to-fund-space-students-for-the-exploration-and-development-of-space-to-receive-proceeds-from-micah-johnsonaeurs-aku-nft-auction-on-notables/"
+                href="https://www.quirkies360.com/questing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-xs uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-xs uppercase tracking-widest text-[#FF6B00] hover:text-white transition-colors"
               >
-                Read the Story →
+                Learn About GOO &rarr;
               </a>
             </div>
 
-            {/* 2 — Black Ambition */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-amber-400/30 transition-all duration-300 hover-glow-gold">
+            {/* Alpha Sets */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#FF6B00]/30 transition-all duration-300 hover-glow-orange">
               <div className="flex items-start gap-4 mb-5">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)'}}>
-                  💡
+                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(255,107,0,0.12)', border: '1px solid rgba(255,107,0,0.3)'}}>
+                  🔗
                 </div>
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-amber-400 mb-1">Entrepreneurship</p>
-                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">BLACK AMBITION × AKU</h3>
+                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#FF6B00] mb-1">Pairing</p>
+                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">ALPHA SETS</h3>
                 </div>
               </div>
-              <div className="h-px bg-gradient-to-r from-amber-400/30 to-transparent mb-5" />
+              <div className="h-px bg-gradient-to-r from-[#FF6B00]/30 to-transparent mb-5" />
               <p className="font-condensed text-slate-300 leading-relaxed mb-5 text-sm sm:text-base">
-                Aku partnered with Pharrell Williams&apos; <span className="text-amber-300 font-semibold">Black Ambition</span> and Billionaire Boys Club to award{' '}
-                <span className="text-amber-300 font-semibold">$250,000 in prize money</span> to Black and Latinx entrepreneurs through the HBCU Prize competition — funding early-stage companies across tech, healthcare, media, and Web3.
+                Pair a Quirkie with its <span className="text-[#FF6B00] font-semibold">matching ID# Quirkling</span> to form an Alpha Set — the highest tier of community membership, unlocking exclusive rewards and benefits.
               </p>
               <a
-                href="https://blackambitionprize.com"
+                href="https://www.quirkies360.com/quirkies"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-xs uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-xs uppercase tracking-widest text-[#FF6B00] hover:text-white transition-colors"
               >
-                Black Ambition Prize →
+                Explore Alpha Sets &rarr;
               </a>
             </div>
 
-            {/* 3 — Blessings in a Backpack */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-amber-400/30 transition-all duration-300 hover-glow-gold">
+            {/* The Great War */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#E040FB]/30 transition-all duration-300 hover-glow-pink">
               <div className="flex items-start gap-4 mb-5">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)'}}>
-                  🎒
+                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(224,64,251,0.12)', border: '1px solid rgba(224,64,251,0.3)'}}>
+                  ⚔️
                 </div>
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-amber-400 mb-1">Food Insecurity</p>
-                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">BLESSINGS IN A BACKPACK</h3>
+                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#E040FB] mb-1">Lore</p>
+                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">THE GREAT WAR</h3>
                 </div>
               </div>
-              <div className="h-px bg-gradient-to-r from-amber-400/30 to-transparent mb-5" />
+              <div className="h-px bg-gradient-to-r from-[#E040FB]/30 to-transparent mb-5" />
               <p className="font-condensed text-slate-300 leading-relaxed mb-5 text-sm sm:text-base">
-                Through the <span className="text-amber-300 font-semibold">Starbucks Odyssey</span> Web3 partnership, Aku connected its community to Blessings in a Backpack — a nonprofit providing weekend meals to food-insecure children across America who rely on school lunch as their primary source of nutrition.
+                The <span className="text-[#E040FB] font-semibold">INX — evil squids</span> — flooded Quirksville, overwhelming the Quirklings. The battle for Quirksville rages on through comics, community, and gaming.
               </p>
               <a
-                href="https://blessingsinabackpack.org"
+                href="https://www.quirkies360.com/inx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-xs uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-xs uppercase tracking-widest text-[#E040FB] hover:text-white transition-colors"
               >
-                Learn More →
+                Read the Lore &rarr;
               </a>
             </div>
 
-            {/* 4 — I Promise School */}
-            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-amber-400/30 transition-all duration-300 hover-glow-gold">
+            {/* Streetwear */}
+            <div className="glass border border-white/10 rounded-sm p-6 sm:p-8 group hover:border-[#E040FB]/30 transition-all duration-300 hover-glow-pink">
               <div className="flex items-start gap-4 mb-5">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)'}}>
-                  ⭐
+                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{background: 'rgba(224,64,251,0.12)', border: '1px solid rgba(224,64,251,0.3)'}}>
+                  👕
                 </div>
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-amber-400 mb-1">Education</p>
-                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">I PROMISE SCHOOL</h3>
+                  <p className="font-condensed text-xs uppercase tracking-[0.3em] text-[#E040FB] mb-1">Brand</p>
+                  <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">STREETWEAR</h3>
                 </div>
               </div>
-              <div className="h-px bg-gradient-to-r from-amber-400/30 to-transparent mb-5" />
+              <div className="h-px bg-gradient-to-r from-[#E040FB]/30 to-transparent mb-5" />
               <p className="font-condensed text-slate-300 leading-relaxed mb-5 text-sm sm:text-base">
-                Micah visited <span className="text-amber-300 font-semibold">LeBron James&apos;s I Promise School</span> in Akron, Ohio to speak directly with at-risk third and fourth-grade students about dreaming without limits — sharing his journey from MLB player to digital artist and the story behind Aku.
+                Tech-enabled apparel with <span className="text-[#E040FB] font-semibold">scannable authentication</span>. Limited edition tees, hoodies, sweatsuits, and skate decks — bridging Web2 and Web3.
               </p>
               <a
-                href="https://ipromise.school"
+                href="https://quirkiesstreetwear.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-condensed font-semibold text-xs uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                className="font-condensed font-semibold text-xs uppercase tracking-widest text-[#E040FB] hover:text-white transition-colors"
               >
-                I Promise School →
+                Shop Now &rarr;
               </a>
             </div>
 
@@ -384,30 +379,30 @@ export default function Home() {
           {/* Pull quote */}
           <div
             className="rounded-sm p-6 sm:p-8 text-center"
-            style={{background: 'linear-gradient(135deg, rgba(251,191,36,0.05), rgba(0,212,255,0.05))', border: '1px solid rgba(251,191,36,0.2)'}}
+            style={{background: 'linear-gradient(135deg, rgba(57,255,20,0.05), rgba(224,64,251,0.05))', border: '1px solid rgba(57,255,20,0.2)'}}
           >
-            <p className="font-condensed italic text-lg sm:text-2xl text-amber-300 mb-3">
-              &ldquo;Representation changes who gets to dream.&rdquo;
+            <p className="font-condensed italic text-lg sm:text-2xl text-[#39FF14] mb-3">
+              &ldquo;We are above all else entirely inclusive and will always celebrate our own and everyone else&apos;s quirks.&rdquo;
             </p>
-            <p className="font-condensed text-xs uppercase tracking-[0.3em] text-slate-500">— Micah Johnson, Creator of Aku</p>
+            <p className="font-condensed text-xs uppercase tracking-[0.3em] text-slate-500">&mdash; Quirkies Mission Statement</p>
           </div>
 
         </div>
       </section>
 
-      {/* About Micah */}
+      {/* About */}
       <section className="py-14 sm:py-20 px-4 border-t border-white/5">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="font-condensed text-xs uppercase tracking-[0.4em] text-cyan-400 mb-4">The Creator</p>
-          <h2 className="font-display text-4xl sm:text-5xl text-white mb-6">MICAH JOHNSON</h2>
-          <div className="h-px w-16 bg-cyan-400/40 mx-auto mb-8" />
+          <p className="font-condensed text-xs uppercase tracking-[0.4em] text-[#39FF14] mb-4">The Project</p>
+          <h2 className="font-display text-4xl sm:text-5xl text-white mb-6">QUIRKIES</h2>
+          <div className="h-px w-16 bg-[#39FF14]/40 mx-auto mb-8" />
           <p className="font-condensed text-slate-300 text-lg leading-relaxed mb-4">
-            Former MLB player turned digital artist and creator of Aku.
+            Quirkies is an art-based Web3 project with a focus on community, culture, and building a globally recognized action-sports brand.
           </p>
           <p className="font-condensed text-slate-400 leading-relaxed">
-            After overhearing a young boy ask "Can astronauts be Black?", Micah created Aku —
-            a 3D animated boy in an oversized astronaut helmet. That character became a movement,
-            proving that representation changes who gets to dream.
+            Inspired by surf and skate culture, Quirkies launched in February 2022 with 5,000 unique NFTs on the Ethereum blockchain.
+            Since then, the universe has expanded with Quirklings, INX, GOO questing, streetwear, and an ever-evolving lore
+            that the community builds together.
           </p>
         </div>
       </section>
@@ -415,19 +410,19 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8 sm:py-10 px-4 pb-safe">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-display text-xl tracking-widest text-white/60">ΛKU</span>
+          <span className="font-display text-xl tracking-widest text-white/60">QUIRKIES</span>
           <p className="font-condensed text-sm text-slate-500">
-            Built for the Aku community
+            Built for the Quirkies community
           </p>
           <div className="flex gap-6">
-            <a href="https://aku.world" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-cyan-400 transition-colors">
-              aku.world
+            <a href="https://www.quirkies.io" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
+              quirkies.io
             </a>
-            <a href="https://twitter.com/AkuDreams" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-cyan-400 transition-colors">
-              @AkuDreams
+            <a href="https://twitter.com/quirkiesnft" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
+              @quirkiesnft
             </a>
-            <a href="https://opensea.io/collection/akutars" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-cyan-400 transition-colors">
-              OpenSea
+            <a href="https://magiceden.io/collections/ethereum/quirkiesoriginals" target="_blank" rel="noopener noreferrer" className="font-condensed text-xs uppercase tracking-widest text-slate-500 hover:text-[#39FF14] transition-colors">
+              Magic Eden
             </a>
           </div>
         </div>

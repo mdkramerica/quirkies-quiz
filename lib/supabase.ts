@@ -20,7 +20,7 @@ export async function logQuizCompletion(archetype: string) {
   if (!supabase) return { data: null, error: null };
 
   const { data, error } = await supabase
-    .from('akutar_quiz_results')
+    .from('quirkies_quiz_results')
     .insert([
       {
         archetype,
@@ -37,7 +37,7 @@ export async function getArchetypeStats() {
   if (!supabase) return null;
 
   const { data, error } = await supabase
-    .from('akutar_quiz_results')
+    .from('quirkies_quiz_results')
     .select('archetype');
 
   if (error) {
